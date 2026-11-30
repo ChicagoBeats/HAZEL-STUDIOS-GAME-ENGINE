@@ -18,12 +18,21 @@ Start with hand-written logic; machine learning can be added later if it is need
 - The Performance Trainer values (power, top speed, grip, drift, brakes, steering) are the tuning knobs.
 - Save presets such as Arcade, Street and Drift as `.cfg` files and tune them by feel.
 
+## Prototype 0.3 (2026-11-29)
+Top-down 2D, single main.cpp. New in 0.3: generated SDL2 audio (menu beeps, engine
+tone tied to speed/throttle/power, drift screech, crash thud, save/load chimes, zero
+music); on-foot character (walk/sprint, mouse or right-stick aim, pistol infinite /
+shotgun 24 shells, shootable barrels); enter/exit car (E / Triangle / Y, 150px range);
+GTA cameras (FAR/NEAR/HOOD/CINE, separate foot and car memory); pause map with
+waypoint (Esc / Start / Options, Touchpad on PS4/PS5); Mod Menu cheats (hold
+Select/Share/Back or Tab 3s, quick tap still opens Mod Tools); wide Loop blocks
+(240px, 76px streets) with building collision; Batmobile hero car (fins, red LED
+side slats, gold emblem). Renderer falls back to software if no accelerated driver.
+Verified headless 2026-11-29: clean build (g++ -Wall -Wextra, zero warnings),
+CMake build, full input walkthrough under Xvfb (menu, drive, exit, re-enter, fire,
+map, controls, mod menu, tuner, camera). Gamepad mapping follows the standard
+Gamepad API / SDL_GameController layout; not tested on real pad hardware here.
+
 ## Concept cars
 - Multi-view concept sheets (front, side, rear, top) are good references for modeling in Blender or for image-to-3D tools; expect manual cleanup.
 - Remove third-party emblems and names (for example bat logos) from anything you publish.
-
-## 3D coordinate system (prototype 0.3)
-- Physics is still 2D on the ground: `Car.x`, `Car.y` map to world X and Z, and `Car.angle` is the heading. World Y is up.
-- Car model space: +x forward, +y up, +z right. Imported cars should be exported with the same axes (Blender: -Y forward, Z up on export to OBJ/FBX, then check in the Mod Tools preview).
-- Units: about 16 units per metre (the car is 72 units long). The speed readout is units/s * 0.12.
-- The city is a placeholder grid (`kCell`, `kRoad`, `kLot`). It is replaced by OpenStreetMap blocks later; keep `collideCity()` as the single place that stops the car from entering buildings.
